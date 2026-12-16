@@ -1,0 +1,22 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/entrar", "destination": "https://app.causora.com.br/login/", "permanent": false },
+    { "source": "/login", "destination": "https://app.causora.com.br/login/", "permanent": false },
+    { "source": "/assinar", "destination": "https://app.causora.com.br/assinar/", "permanent": false },
+    { "source": "/termos", "destination": "https://app.causora.com.br/termos/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "X-Frame-Options", "value": "DENY" },
+      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+      { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" }
+    ]},
+    { "source": "/(fontes|img|marca)/(.*)", "headers": [
+      { "key": "Cache-Control", "value": "public, max-age=2592000" }
+    ]}
+  ]
+}
