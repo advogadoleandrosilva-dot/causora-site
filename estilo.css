@@ -260,3 +260,11 @@ section{padding:96px 0}
 @media (max-width:560px){.rodape .colunas{grid-template-columns:1fr}}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+
+/* Aviso de cookies (pixel.js) */
+.aviso-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:640px;margin:0 auto;background:var(--papel);color:var(--tinta);border:1px solid var(--linha);border-radius:14px;box-shadow:0 12px 32px rgba(22,27,38,.18);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-family:var(--texto)}
+.aviso-cookies p{margin:0;flex:1 1 300px;font-size:13.5px;line-height:1.45;color:var(--suave)}
+.aviso-cookies a{color:var(--agua-escura)}
+.aviso-cookies div{display:flex;gap:8px}
+.btn-cookie{font:600 14px var(--texto);padding:9px 16px;border-radius:999px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);cursor:pointer}
+.btn-cookie.on{background:var(--marinho);border-color:var(--marinho);color:#fff}
