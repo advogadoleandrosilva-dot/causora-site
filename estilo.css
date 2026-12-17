@@ -132,6 +132,17 @@ section{padding:96px 0}
 .consulta{margin-top:22px;text-align:center;font-size:15.5px}
 .consulta a{font-weight:600;color:var(--marinho)}
 @media (max-width:1000px){.planos{grid-template-columns:1fr 1fr}}
+.ciclo-r{position:absolute;opacity:0;pointer-events:none}
+.ciclo-sel{display:flex;width:max-content;margin:0 auto 34px;padding:5px;gap:4px;border:1px solid var(--linha);border-radius:999px;background:var(--papel)}
+.ciclo-sel label{font:600 15px/1 var(--texto);padding:11px 20px;border-radius:999px;cursor:pointer;color:var(--suave)}
+.ciclo-sel label small{font:700 12px/1 var(--texto);color:var(--agua-escura);margin-left:6px}
+#c-mensal:checked~.ciclo-sel label[for=c-mensal],#c-anual:checked~.ciclo-sel label[for=c-anual]{background:var(--marinho);color:#fff}
+#c-anual:checked~.ciclo-sel label[for=c-anual] small{color:var(--agua)}
+#c-mensal:focus-visible~.ciclo-sel label[for=c-mensal],#c-anual:focus-visible~.ciclo-sel label[for=c-anual]{outline:3px solid var(--agua);outline-offset:2px}
+.plano .m,.plano .a{flex-direction:column;flex:1;display:flex}
+.plano .a{display:none}
+#c-anual:checked~.planos .m{display:none}
+#c-anual:checked~.planos .a{display:flex}
 @media (max-width:540px){.planos{grid-template-columns:1fr}}
 
 /* Segurança */
