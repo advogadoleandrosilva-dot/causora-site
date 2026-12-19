@@ -1,8 +1,9 @@
-/* Pixel da Meta da Causora (conjunto "Causora - site e sistema").
-   Só carrega com o consentimento do aviso de cookies; a escolha fica no cookie causora_cookies
+/* Pixel da Meta (conjunto "Causora - site e sistema") e etiqueta do Google Ads (AW-18644827783).
+   Só carregam com o consentimento do aviso de cookies; a escolha fica no cookie causora_cookies
    do domínio .causora.com.br e vale também para app.causora.com.br. */
 (function () {
   var ID = '1417374486927174';
+  var GADS = 'AW-18644827783';
   function consent() { var m = document.cookie.match(/(?:^|;\s*)causora_cookies=(sim|nao)/); return m ? m[1] : null; }
   function grava(v) {
     var dom = /causora\.com\.br$/.test(location.hostname) ? '; domain=.causora.com.br' : '';
@@ -18,6 +19,13 @@
     fbq('set', 'autoConfig', false, ID);
     fbq('init', ID);
     fbq('track', 'PageView');
+    // Google Ads: só a etiqueta, sem conversões melhoradas (nenhum e-mail ou telefone é enviado).
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GADS;
+    document.head.appendChild(g);
+    gtag('js', new Date());
+    gtag('config', GADS, { allow_enhanced_conversions: false });
     return true;
   }
   window.causoraEvento = function (nome, dados, custom) { if (carrega()) fbq(custom ? 'trackCustom' : 'track', nome, dados || {}); };
@@ -40,7 +48,7 @@
     if (consent() !== null) { carrega(); return; }
     var d = document.createElement('div');
     d.className = 'aviso-cookies'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Cookies');
-    d.innerHTML = '<p>Usamos cookies da Meta para medir nossos anúncios (visitas e cliques no teste grátis). <a href="https://app.causora.com.br/termos/#privacidade" target="_blank" rel="noopener">Saiba mais</a></p>' +
+    d.innerHTML = '<p>Usamos cookies da Meta e do Google para medir nossos anúncios (visitas e cliques no teste grátis). <a href="https://app.causora.com.br/termos/#privacidade" target="_blank" rel="noopener">Saiba mais</a></p>' +
       '<div><button type="button" class="btn-cookie">Recusar</button><button type="button" class="btn-cookie on">Aceitar</button></div>';
     d.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
