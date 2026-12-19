@@ -44,6 +44,7 @@
           <a href="#por-dentro" data-aba="agenda"><b>Perícias e audiências</b><small>Com o Google Agenda</small></a>
           <a href="#por-dentro" data-aba="ficha"><b>Ficha do cliente</b><small>Tudo num clique</small></a>
           <a href="#por-dentro" data-aba="tarefas"><b>Tarefas e painel</b><small>Equipe e números reais</small></a>
+          <a href="#por-dentro" data-aba="processos"><b>Processos</b><small>Filtros e processos parados</small></a>
           <a href="#por-dentro" data-aba="calculos"><b>Cálculos <span class="novo">novo</span></b><small>Valor da causa e RMI pelo CNIS</small></a>
         </div>
       </div>
@@ -164,6 +165,7 @@
       <input class="aba-r" type="radio" name="aba" id="aba-ficha">
       <input class="aba-r" type="radio" name="aba" id="aba-tarefas">
       <input class="aba-r" type="radio" name="aba" id="aba-painel">
+      <input class="aba-r" type="radio" name="aba" id="aba-processos">
       <input class="aba-r" type="radio" name="aba" id="aba-calculos">
       <div class="aba-sel" role="group" aria-label="Módulos">
         <label for="aba-producao">Produção</label>
@@ -172,6 +174,7 @@
         <label for="aba-ficha">Ficha do cliente</label>
         <label for="aba-tarefas">Tarefas</label>
         <label for="aba-painel">Painel</label>
+        <label for="aba-processos">Processos</label>
         <label for="aba-calculos">Cálculos <span class="novo">novo</span></label>
       </div>
       <div class="aba-paineis">
@@ -190,10 +193,10 @@
             <span class="rotulo">Publicações DJEN</span>
             <h3>Intimações do DJEN dentro do sistema</h3>
             <p>Cadastre a OAB de até 3 advogados do escritório. A Causora consulta o Diário de Justiça Eletrônico Nacional (DJEN/CNJ), liga cada publicação ao cliente e ao processo e sugere o prazo.</p>
-            <ul><li>Consulta automática e botão “Consultar agora”</li><li>Publicação ligada ao processo e ao cliente</li><li>Prazo sugerido em dias úteis, sempre para conferência do advogado</li></ul>
+            <ul><li>Consulta automática e botão “Consultar agora”</li><li>Publicação ligada ao processo e ao cliente</li><li>Processo ainda não cadastrado? Um clique cria o cadastro com os dados da publicação</li><li>Prazo sugerido em dias úteis, sempre para conferência do advogado</li></ul>
             <a class="btn e" href="https://app.causora.com.br/assinar/">Experimentar grátis</a>
           </div>
-          <div class="quadro"><img src="/img/publicacoes.webp" alt="Tela de Publicações com intimações do DJEN, prazo sugerido e o cliente ligado" width="1800" height="1125" loading="lazy"></div>
+          <div class="quadro"><img src="/img/publicacoes.webp" alt="Tela de Publicações com intimações do DJEN, prazo sugerido, o cliente ligado e o botão Cadastrar processo" width="1800" height="1125" loading="lazy"></div>
         </article>
         <article class="aba-p" id="p-agenda">
           <div class="txt">
@@ -235,6 +238,16 @@
           </div>
           <div class="quadro"><img src="/img/painel.webp" alt="Painel com clientes do mês, conversão, contratos assinados e casos sem protocolo" width="1800" height="1125" loading="lazy"></div>
         </article>
+        <article class="aba-p" id="p-processos">
+          <div class="txt">
+            <span class="rotulo">Processos</span>
+            <h3>A carteira de processos com os filtros que você precisa</h3>
+            <p>Processos judiciais e administrativos com número CNJ, tribunal, vara, fase, situação e responsável. Encontre em segundos o que está parado ou o que mexeu esta semana.</p>
+            <ul><li>Filtros por última movimentação, cadastro e distribuição: hoje, 7, 30, 60 ou 90 dias, ou as datas que quiser</li><li>Processos sem movimentação há mais de 30, 60, 90 ou 180 dias, com os mais parados no topo</li><li>Filtros por tipo, instância, etiqueta, área e responsável</li><li>Linha do tempo de cada processo com publicações e atendimentos</li></ul>
+            <a class="btn e" href="https://app.causora.com.br/assinar/">Experimentar grátis</a>
+          </div>
+          <div class="quadro"><img src="/img/processos.webp" alt="Tela de Processos com o painel Mais filtros: período por última movimentação, tipo, instância e etiqueta" width="1800" height="1125" loading="lazy"></div>
+        </article>
         <article class="aba-p" id="p-calculos">
           <div class="txt">
             <span class="rotulo">Cálculos · novo</span>
@@ -256,7 +269,7 @@
         <h2 id="t-mais">Tudo o que a rotina do escritório pede</h2>
       </div>
       <div class="grade">
-        <div class="cartao"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0L7 7zM17 7l-3 7a3 3 0 006 0l-3-7z"/></svg></div><h3>Processos</h3><p>Processos judiciais e administrativos com número CNJ, tribunal, fase, situação e responsável.</p></div>
+        <div class="cartao"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0L7 7zM17 7l-3 7a3 3 0 006 0l-3-7z"/></svg></div><h3>Processos</h3><p>Processos judiciais e administrativos com número CNJ, tribunal, fase e responsável, e filtros por movimentação, etiqueta e instância.</p></div>
         <div class="cartao"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div><h3>Honorários</h3><p>Honorários e parcelas lançados na ficha do cliente, com a visão geral de tudo a receber.</p></div>
         <div class="cartao"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Ponto da equipe</h3><p>Registro de ponto pelo celular, banco de horas e justificativas analisadas pelo administrador.</p></div>
         <div class="cartao"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Equipe e permissões</h3><p>Perfis de administrador, advogado, assistente e atendimento. Cada pessoa vê o que precisa.</p></div>
@@ -431,6 +444,7 @@
           <li><a href="#por-dentro" data-aba="publicacoes">Publicações DJEN</a></li>
           <li><a href="#por-dentro" data-aba="agenda">Perícias e audiências</a></li>
           <li><a href="#por-dentro" data-aba="tarefas">Tarefas e painel</a></li>
+          <li><a href="#por-dentro" data-aba="processos">Processos</a></li>
           <li><a href="#por-dentro" data-aba="calculos">Cálculos</a></li>
         </ul>
       </div>
