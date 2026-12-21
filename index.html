@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fontes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo.css">
+<link rel="stylesheet" href="/estilo.css?v=20261221">
 <script src="/pixel.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Causora","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS","url":"https://causora.com.br/","description":"Gestão de clientes para escritórios de advocacia: funil de contratação, produção, perícias, audiências, tarefas e equipe.","provider":{"@type":"Organization","name":"Causora Tecnologia Ltda.","taxID":"70.757.523/0001-62","email":"contato@causora.com.br"},"offers":{"@type":"AggregateOffer","priceCurrency":"BRL","lowPrice":"97","highPrice":"4970","offerCount":"8"}}
@@ -48,7 +48,8 @@
           <a href="#por-dentro" data-aba="equipe"><b>Painel do gestor</b><small>Produção de cada pessoa da equipe</small></a>
           <a href="#por-dentro" data-aba="processos"><b>Processos</b><small>Filtros e processos parados</small></a>
           <a href="#por-dentro" data-aba="andamentos"><b>Andamentos <span class="novo">novo</span></b><small>Movimentações dos tribunais</small></a>
-          <a href="#por-dentro" data-aba="calculos"><b>Cálculos <span class="novo">novo</span></b><small>Valor da causa e RMI pelo CNIS</small></a>
+          <a href="#por-dentro" data-aba="whatsapp"><b>WhatsApp do escritório <span class="novo">novo</span></b><small>Integração oficial aprovada pela Meta</small></a>
+          <a href="#por-dentro" data-aba="calculos"><b>Cálculos com IA <span class="novo">novo</span></b><small>Cumprimento de sentença lendo o processo</small></a>
         </div>
       </div>
       <a href="#como-funciona">Como funciona</a>
@@ -79,6 +80,7 @@
   <section class="abertura" aria-labelledby="t-abertura">
     <div class="envolve">
       <span class="selo"><i></i>Feito dentro de um escritório de advocacia</span>
+      <a class="novidade" href="#por-dentro" data-aba="whatsapp"><b>Novo</b> WhatsApp Business oficial, com o app Causora aprovado pela Meta · Cálculo de cumprimento de sentença com IA <span aria-hidden="true">→</span></a>
       <h1 id="t-abertura">Do primeiro atendimento ao protocolo, <em>sem cliente esquecido.</em></h1>
       <p class="sub">A Causora organiza a contratação, a produção das peças, as perícias, as audiências e a equipe do seu escritório num só lugar. Toda manhã ela mostra quem precisa de retorno, o que está parado e o que vence hoje.</p>
       <div class="cta">
@@ -172,6 +174,7 @@
       <input class="aba-r" type="radio" name="aba" id="aba-equipe">
       <input class="aba-r" type="radio" name="aba" id="aba-processos">
       <input class="aba-r" type="radio" name="aba" id="aba-andamentos">
+      <input class="aba-r" type="radio" name="aba" id="aba-whatsapp">
       <input class="aba-r" type="radio" name="aba" id="aba-calculos">
       <div class="aba-sel" role="group" aria-label="Módulos">
         <label for="aba-producao">Produção</label>
@@ -184,7 +187,8 @@
         <label for="aba-equipe">Produtividade da equipe</label>
         <label for="aba-processos">Processos</label>
         <label for="aba-andamentos">Andamentos</label>
-        <label for="aba-calculos">Cálculos <span class="novo">novo</span></label>
+        <label for="aba-whatsapp">WhatsApp <span class="novo">novo</span></label>
+        <label for="aba-calculos">Cálculos com IA <span class="novo">novo</span></label>
       </div>
       <div class="aba-paineis">
         <article class="aba-p" id="p-producao">
@@ -288,15 +292,27 @@
           </div>
           <div class="quadro"><img src="/img/andamentos.webp?v=20261219d" alt="Tela de Andamentos com as movimentações novas dos tribunais agrupadas por processo" width="1800" height="1125" loading="lazy"></div>
         </article>
+        <article class="aba-p" id="p-whatsapp">
+          <div class="txt">
+            <span class="rotulo">WhatsApp · novo</span>
+            <h3>O WhatsApp do escritório ligado à Causora, pela via oficial da Meta</h3>
+            <p>O aplicativo Causora foi <b>aprovado pela Meta</b> para usar a Plataforma do WhatsApp Business. O escritório conecta o número que já usa no WhatsApp Business, e o celular continua funcionando normalmente.</p>
+            <ul><li>Contatos salvos no aplicativo e quem escreve para o escritório chegam na Causora</li><li>Você escolhe quem vira atendimento no funil e ignora o resto (família, fornecedores)</li><li>Texto das conversas na ficha do cliente, inclusive o histórico de até 6 meses, se o escritório autorizar</li><li>Fotos, áudios e documentos não são guardados: só a indicação “[foto]”, “[áudio]”</li></ul>
+            <p style="font-size:.88rem;opacity:.8">Conexão feita pelo administrador do escritório, com o Facebook do responsável pela página. A liberação para os escritórios assinantes está sendo feita aos poucos.</p>
+            <a class="btn e" href="https://app.causora.com.br/assinar/">Experimentar grátis</a>
+          </div>
+          <div class="quadro"><img src="/img/whatsapp.webp?v=20261221" alt="Tela Contatos do WhatsApp com os contatos que chegaram e a conversa de um cliente aberta" width="1800" height="1125" loading="lazy"></div>
+        </article>
         <article class="aba-p" id="p-calculos">
           <div class="txt">
             <span class="rotulo">Cálculos · novo</span>
-            <h3>Valor da causa e RMI em minutos, com índices oficiais</h3>
-            <p>Calcule o valor da causa previdenciário, trabalhista e cível com INPC, IPCA, Selic e salário mínimo do Banco Central já embutidos. Anexe o CNIS do cliente e a Causora calcula a RMI do benefício.</p>
-            <ul><li>Previdenciário: vencidas e 12 vincendas, reajustes do INSS, 13º e alerta do teto do JEF, com texto de renúncia</li><li>Trabalhista e cível: rito provável, cobrança com correção e juros, restituição em dobro e alimentos</li><li>RMI pelo CNIS: o PDF é lido no seu navegador e não fica gravado</li><li>Texto pronto para a petição, valor por extenso e demonstrativo em PDF</li></ul>
+            <h3>Junte o processo e a IA prepara o cálculo do cumprimento de sentença</h3>
+            <p>Envie o PDF do processo completo: a inteligência artificial encontra DIB, DIP, citação, sentença, honorários e o critério de correção e juros, mostra a <b>página e o trecho</b> de onde tirou cada dado e preenche o cálculo. Você confere e ajusta.</p>
+            <ul><li>Cumprimento de sentença contra o INSS pelo Manual de Cálculos da Justiça Federal: INPC (IPCA-E no BPC), juros, Selic (EC 113) e a regra nova da EC 136/2025</li><li>Prescrição, 13º, descontos de benefícios inacumuláveis, honorários pela Súmula 111 e limite da RPV</li><li>Planilha mês a mês, memória de cálculo e texto pronto para a petição</li><li>Também: valor da causa previdenciário, trabalhista e cível, verbas rescisórias e RMI pelo CNIS</li></ul>
+            <p style="font-size:.88rem;opacity:.8">A leitura do processo com IA usa créditos do plano (1 crédito por processo): Solo 10, Escritório 30, Equipe 60 e Completo 150 por mês; no teste grátis, 5. Os cálculos feitos à mão não gastam créditos. O PDF é aberto no seu navegador e só o texto das páginas que importam vai para a IA; nada do processo fica guardado.</p>
             <a class="btn e" href="https://app.causora.com.br/assinar/">Experimentar grátis</a>
           </div>
-          <div class="quadro"><img src="/img/calculos.webp" alt="Tela de Cálculos com o valor da causa previdenciário, alerta do teto do JEF e texto pronto para a petição" width="1800" height="1125" loading="lazy"></div>
+          <div class="quadro"><img src="/img/calculos-ia.webp?v=20261221" alt="Cálculo de cumprimento de sentença com os dados lidos do processo pela IA, com página e trecho de cada um" width="1800" height="1125" loading="lazy"></div>
         </article>
       </div>
     </div>
@@ -345,7 +361,7 @@
       <div class="cabeca centro">
         <span class="rotulo">Planos</span>
         <h2 id="t-planos">Todos os recursos em todos os planos</h2>
-        <p>O que muda é o número de usuários. Comece com 14 dias grátis e escolha depois.</p>
+        <p>O que muda é o número de usuários e os créditos de IA do mês. Comece com 14 dias grátis e escolha depois.</p>
       </div>
       <input class="ciclo-r" type="radio" name="ciclo" id="c-mensal" checked>
       <input class="ciclo-r" type="radio" name="ciclo" id="c-anual">
@@ -355,7 +371,7 @@
       </div>
       <div class="planos">
         <div class="plano">
-          <h3>Solo</h3><p class="usu">até 2 usuários</p>
+          <h3>Solo</h3><p class="usu">até 2 usuários</p><p class="ia">10 créditos de IA por mês</p>
           <div class="m"><p class="preco">R$ 97<small>/mês</small></p><p class="pu">R$ 48,50 por usuário</p>
           <a class="btn e" href="https://app.causora.com.br/assinar/?plano=solo">Testar grátis</a></div>
           <div class="a"><p class="preco">R$ 970<small>/ano</small></p><p class="pu">ou 6x de R$ 161,66 sem juros</p>
@@ -363,21 +379,21 @@
         </div>
         <div class="plano marcado">
           <span class="tag">RECOMENDADO</span>
-          <h3>Escritório</h3><p class="usu">até 5 usuários</p>
+          <h3>Escritório</h3><p class="usu">até 5 usuários</p><p class="ia">30 créditos de IA por mês</p>
           <div class="m"><p class="preco">R$ 197<small>/mês</small></p><p class="pu">R$ 39,40 por usuário</p>
           <a class="btn e" href="https://app.causora.com.br/assinar/?plano=escritorio">Testar grátis</a></div>
           <div class="a"><p class="preco">R$ 1.970<small>/ano</small></p><p class="pu">ou 6x de R$ 328,33 sem juros</p>
           <a class="btn e" href="https://app.causora.com.br/assinar/?plano=escritorio&amp;ciclo=anual">Testar grátis</a></div>
         </div>
         <div class="plano">
-          <h3>Equipe</h3><p class="usu">até 10 usuários</p>
+          <h3>Equipe</h3><p class="usu">até 10 usuários</p><p class="ia">60 créditos de IA por mês</p>
           <div class="m"><p class="preco">R$ 297<small>/mês</small></p><p class="pu">R$ 29,70 por usuário</p>
           <a class="btn e" href="https://app.causora.com.br/assinar/?plano=equipe">Testar grátis</a></div>
           <div class="a"><p class="preco">R$ 2.970<small>/ano</small></p><p class="pu">ou 6x de R$ 495 sem juros</p>
           <a class="btn e" href="https://app.causora.com.br/assinar/?plano=equipe&amp;ciclo=anual">Testar grátis</a></div>
         </div>
         <div class="plano">
-          <h3>Completo</h3><p class="usu">até 30 usuários</p>
+          <h3>Completo</h3><p class="usu">até 30 usuários</p><p class="ia">150 créditos de IA por mês</p>
           <div class="m"><p class="preco">R$ 497<small>/mês</small></p><p class="pu">R$ 16,57 por usuário</p>
           <a class="btn e" href="https://app.causora.com.br/assinar/?plano=completo">Testar grátis</a></div>
           <div class="a"><p class="preco">R$ 4.970<small>/ano</small></p><p class="pu">ou 6x de R$ 828,33 sem juros</p>
@@ -390,6 +406,7 @@
         <span>Mensal sem fidelidade nem multa</span>
         <span>Anual com 2 meses grátis, à vista ou em até 6x sem juros</span>
         <span>Troque de plano quando quiser</span>
+        <span>Créditos de IA renovam todo mês; cálculos à mão são ilimitados</span>
       </div>
       <p class="consulta">Mais de 30 usuários? <a href="mailto:contato@causora.com.br?subject=Plano%20acima%20de%2030%20usu%C3%A1rios">Fale com a gente</a> para um plano sob medida.</p>
     </div>
@@ -442,7 +459,9 @@
         <details><summary>Preciso instalar alguma coisa?</summary><p>Não. A Causora funciona no navegador do computador, do tablet e do celular. No celular, você pode adicioná-la à tela inicial e usar como aplicativo.</p></details>
         <details><summary>Consigo trazer os clientes que já tenho?</summary><p>Sim. A tela de importação lê planilhas (.xlsx ou .csv) exportadas de outros sistemas e ajuda a ligar cada coluna ao campo certo.</p></details>
         <details><summary>Como funciona a captura de publicações do DJEN?</summary><p>Na tela Publicações, o advogado ou o administrador cadastra a OAB e o estado de até 3 advogados do escritório. A Causora consulta o Diário de Justiça Eletrônico Nacional (DJEN/CNJ) automaticamente enquanto o sistema está aberto, e também quando você clica em “Consultar agora”. Cada publicação é ligada ao processo e ao cliente, com um prazo sugerido para conferência do advogado.</p></details>
-        <details><summary>A Causora faz cálculos?</summary><p>Sim. A aba Cálculos faz o valor da causa previdenciário, trabalhista e cível com os índices oficiais do Banco Central (INPC, IPCA, Selic e salário mínimo), atualizados todo mês. Também calcula a RMI a partir do CNIS completo do cliente: o PDF é lido no próprio navegador e não fica gravado no sistema. O resultado vem com o texto para a petição e o demonstrativo, sempre para conferência do advogado.</p></details>
+        <details><summary>A Causora faz cálculos?</summary><p>Sim. A aba Cálculos faz o valor da causa previdenciário, trabalhista e cível, verbas rescisórias e o cumprimento de sentença contra o INSS pelo Manual de Cálculos da Justiça Federal, com os índices oficiais do Banco Central atualizados todo mês. Também calcula a RMI a partir do CNIS completo do cliente: o PDF é lido no próprio navegador e não fica gravado no sistema. O resultado vem com o texto para a petição e o demonstrativo, sempre para conferência do advogado.</p></details>
+        <details><summary>Como funciona a leitura do processo com IA? Tem custo extra?</summary><p>No cumprimento de sentença, você envia o PDF do processo e a IA encontra os dados do título (DIB, DIP, citação, sentença, honorários e critérios de correção e juros), mostrando a página e o trecho de cada um, e preenche o cálculo para você conferir. Cada leitura usa 1 crédito de IA. Os planos já incluem créditos todo mês: Solo 10, Escritório 30, Equipe 60 e Completo 150 (5 no teste grátis). Tentativa que falha não gasta crédito, e os cálculos preenchidos à mão não usam créditos. Só o texto das páginas que importam é enviado ao provedor de IA (Anthropic), e nada do processo fica guardado na Causora.</p></details>
+        <details><summary>A Causora se conecta ao WhatsApp?</summary><p>Sim, pela Plataforma oficial do WhatsApp Business: o aplicativo Causora foi aprovado pela Meta. O administrador conecta o número que o escritório já usa no WhatsApp Business, e o celular continua funcionando normalmente. Os contatos e quem escreve para o escritório chegam na Causora, você escolhe quem vira atendimento, e o texto das conversas aparece na ficha do cliente. Fotos, áudios e documentos não são guardados. A liberação para os escritórios assinantes está sendo feita aos poucos.</p></details>
         <details><summary>Dá para usar o Google Agenda do escritório?</summary><p>Sim. O administrador cola o endereço secreto da agenda na tela Perícias e audiências, seguindo o passo a passo que aparece lá. Os eventos com “perícia” ou “audiência” no título entram sozinhos, de hora em hora.</p></details>
         <details><summary>Como é feita a cobrança?</summary><p>No plano mensal, por Pix, boleto ou cartão, todo mês. No anual, à vista ou em até 6x sem juros no cartão. A cobrança é feita pela plataforma de pagamentos Asaas, e você pode trocar de plano a qualquer momento.</p></details>
         <details><summary>Posso cancelar quando quiser?</summary><p>Sim, sem multa. O acesso continua até o fim do período já pago (o mês ou o ano), e você tem 90 dias para exportar seus dados.</p><p>Nos primeiros 7 dias da primeira assinatura, vale o direito de arrependimento do Código de Defesa do Consumidor. No plano anual, depois desses 7 dias não há devolução de valores, porque o desconto de 2 meses é a contrapartida da contratação anual; no parcelado, as parcelas no cartão continuam.</p></details>
@@ -488,7 +507,8 @@
           <li><a href="#por-dentro" data-aba="equipe">Painel do gestor</a></li>
           <li><a href="#por-dentro" data-aba="processos">Processos</a></li>
           <li><a href="#por-dentro" data-aba="andamentos">Andamentos</a></li>
-          <li><a href="#por-dentro" data-aba="calculos">Cálculos</a></li>
+          <li><a href="#por-dentro" data-aba="whatsapp">WhatsApp</a></li>
+          <li><a href="#por-dentro" data-aba="calculos">Cálculos com IA</a></li>
         </ul>
       </div>
       <div>
