@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fontes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo.css?v=20261221">
+<link rel="stylesheet" href="/estilo.css?v=20261222b">
 <script src="/pixel.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Causora","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS","url":"https://causora.com.br/","description":"Gestão de clientes para escritórios de advocacia: funil de contratação, produção, perícias, audiências, tarefas e equipe.","provider":{"@type":"Organization","name":"Causora Tecnologia Ltda.","taxID":"70.757.523/0001-62","email":"contato@causora.com.br"},"offers":{"@type":"AggregateOffer","priceCurrency":"BRL","lowPrice":"97","highPrice":"4970","offerCount":"8"}}
@@ -50,6 +50,7 @@
           <a href="#por-dentro" data-aba="andamentos"><b>Andamentos <span class="novo">novo</span></b><small>Movimentações dos tribunais</small></a>
           <a href="#por-dentro" data-aba="whatsapp"><b>WhatsApp do escritório <span class="novo">novo</span></b><small>Integração oficial aprovada pela Meta</small></a>
           <a href="#por-dentro" data-aba="calculos"><b>Cálculos com IA <span class="novo">novo</span></b><small>Cumprimento de sentença lendo o processo</small></a>
+          <a href="#assistente"><b>Assistente do WhatsApp <span class="novo">adicional</span></b><small>Atende fora do expediente e agenda</small></a>
         </div>
       </div>
       <a href="#como-funciona">Como funciona</a>
@@ -412,6 +413,38 @@
     </div>
   </section>
 
+  <section id="assistente" class="claro" aria-labelledby="t-assistente">
+    <div class="envolve">
+      <div class="cabeca centro">
+        <span class="rotulo">Serviço adicional</span>
+        <h2 id="t-assistente">Assistente do WhatsApp</h2>
+        <p>Atendimento automático pelo WhatsApp do escritório fora do expediente: acolhe quem escreve, faz a triagem (nome e assunto), registra o atendimento na Causora e marca horário com um advogado, presencial ou on-line.</p>
+      </div>
+      <p class="aviso-servico"><b>É outro serviço, contratado à parte.</b> O assistente não está incluído nos planos da Causora: tem mensalidade própria, cobrada separadamente, e pode ser contratado por qualquer assinante, no plano mensal ou anual, direto na tela do assistente dentro do sistema. Para usar, é preciso conectar o WhatsApp Business do escritório à Causora.</p>
+      <div class="planos dois">
+        <div class="plano">
+          <h3>Essencial</h3><p class="usu">até 100 conversas por mês</p>
+          <p class="preco">R$ 197<small>/mês</small></p><p class="pu">cobrança mensal separada da assinatura</p>
+          <a class="btn e" href="https://app.causora.com.br/whatsapp/assistente/">Contratar no sistema</a>
+        </div>
+        <div class="plano marcado">
+          <span class="tag">MAIS CONVERSAS</span>
+          <h3>Plus</h3><p class="usu">até 300 conversas por mês</p>
+          <p class="preco">R$ 347<small>/mês</small></p><p class="pu">cobrança mensal separada da assinatura</p>
+          <a class="btn e" href="https://app.causora.com.br/whatsapp/assistente/">Contratar no sistema</a>
+        </div>
+      </div>
+      <div class="incluso">
+        <span>Responde só fora do expediente e para quem você escolher</span>
+        <span>Agenda nos horários livres dos advogados</span>
+        <span>Não dá parecer, não fala de valores e confirma que é automático se perguntarem</span>
+        <span>Sem cobrança surpresa: ao chegar ao limite, para de atender pessoas novas até o mês seguinte</span>
+        <span>Troque de plano ou cancele na própria tela</span>
+      </div>
+      <p class="consulta">Conversa = cada pessoa atendida pelo assistente em um dia. As mensagens do WhatsApp são cobradas pela Meta diretamente do escritório e não estão incluídas nos valores. Ainda não é assinante? <a href="https://app.causora.com.br/assinar/">Teste a Causora grátis</a> e contrate o assistente lá dentro. Condições no item 4.2-B dos <a href="https://app.causora.com.br/termos/">termos</a>.</p>
+    </div>
+  </section>
+
   <section id="seguranca" class="seguranca" aria-labelledby="t-seg">
     <div class="envolve">
       <div class="cabeca">
@@ -461,7 +494,8 @@
         <details><summary>Como funciona a captura de publicações do DJEN?</summary><p>Na tela Publicações, o advogado ou o administrador cadastra a OAB e o estado de até 3 advogados do escritório. A Causora consulta o Diário de Justiça Eletrônico Nacional (DJEN/CNJ) automaticamente enquanto o sistema está aberto, e também quando você clica em “Consultar agora”. Cada publicação é ligada ao processo e ao cliente, com um prazo sugerido para conferência do advogado.</p></details>
         <details><summary>A Causora faz cálculos?</summary><p>Sim. A aba Cálculos faz o valor da causa previdenciário, trabalhista e cível, verbas rescisórias e o cumprimento de sentença contra o INSS pelo Manual de Cálculos da Justiça Federal, com os índices oficiais do Banco Central atualizados todo mês. Também calcula a RMI a partir do CNIS completo do cliente: o PDF é lido no próprio navegador e não fica gravado no sistema. O resultado vem com o texto para a petição e o demonstrativo, sempre para conferência do advogado.</p></details>
         <details><summary>Como funciona a leitura do processo com IA? Tem custo extra?</summary><p>No cumprimento de sentença, você envia o PDF do processo e a IA encontra os dados do título (DIB, DIP, citação, sentença, honorários e critérios de correção e juros), mostrando a página e o trecho de cada um, e preenche o cálculo para você conferir. Cada leitura usa 1 crédito de IA. Os planos já incluem créditos todo mês: Solo 10, Escritório 30, Equipe 60 e Completo 150 (5 no teste grátis). Tentativa que falha não gasta crédito, e os cálculos preenchidos à mão não usam créditos. Só o texto das páginas que importam é enviado ao provedor de IA (Anthropic), e nada do processo fica guardado na Causora.</p></details>
-        <details><summary>A Causora se conecta ao WhatsApp?</summary><p>Sim, pela Plataforma oficial do WhatsApp Business: o aplicativo Causora foi aprovado pela Meta. O administrador conecta o número que o escritório já usa no WhatsApp Business, e o celular continua funcionando normalmente. Os contatos e quem escreve para o escritório chegam na Causora, você escolhe quem vira atendimento, e o texto das conversas aparece na ficha do cliente. Fotos, áudios e documentos não são guardados. A liberação para os escritórios assinantes está sendo feita aos poucos.</p></details>
+        <details><summary>A Causora se conecta ao WhatsApp?</summary><p>Sim, pela Plataforma oficial do WhatsApp Business: o aplicativo Causora foi aprovado pela Meta. O administrador conecta o número que o escritório já usa no WhatsApp Business, e o celular continua funcionando normalmente. Os contatos e quem escreve para o escritório chegam na Causora, você escolhe quem vira atendimento, e o texto das conversas aparece na ficha do cliente. Fotos, áudios e documentos não são guardados. Disponível para todos os escritórios assinantes, sem custo adicional na Causora.</p></details>
+        <details><summary>O que é o Assistente do WhatsApp? Está incluído no plano?</summary><p>É um serviço adicional, <b>contratado à parte</b> e com mensalidade própria: Essencial R$ 197 por mês (até 100 conversas) ou Plus R$ 347 por mês (até 300 conversas). Fora do expediente, ele responde pelo WhatsApp do escritório quem você escolher (pessoas novas, pessoas em atendimento e/ou clientes), faz a triagem, registra o atendimento e marca horário com um advogado; para clientes, pode informar o andamento do processo em linguagem simples. Ao chegar ao limite do mês, ele para de atender pessoas novas até o mês seguinte, sem cobrança extra. A contratação é feita pelo administrador, na tela do assistente dentro da Causora, e o assistente é liberado assim que o pagamento é confirmado.</p></details>
         <details><summary>Dá para usar o Google Agenda do escritório?</summary><p>Sim. O administrador cola o endereço secreto da agenda na tela Perícias e audiências, seguindo o passo a passo que aparece lá. Os eventos com “perícia” ou “audiência” no título entram sozinhos, de hora em hora.</p></details>
         <details><summary>Como é feita a cobrança?</summary><p>No plano mensal, por Pix, boleto ou cartão, todo mês. No anual, à vista ou em até 6x sem juros no cartão. A cobrança é feita pela plataforma de pagamentos Asaas, e você pode trocar de plano a qualquer momento.</p></details>
         <details><summary>Posso cancelar quando quiser?</summary><p>Sim, sem multa. O acesso continua até o fim do período já pago (o mês ou o ano), e você tem 90 dias para exportar seus dados.</p><p>Nos primeiros 7 dias da primeira assinatura, vale o direito de arrependimento do Código de Defesa do Consumidor. No plano anual, depois desses 7 dias não há devolução de valores, porque o desconto de 2 meses é a contrapartida da contratação anual; no parcelado, as parcelas no cartão continuam.</p></details>

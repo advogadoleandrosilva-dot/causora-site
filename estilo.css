@@ -275,3 +275,9 @@ section{padding:96px 0}
 .abertura .novidade b{background:var(--agua);color:#fff;border-radius:999px;padding:1px 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;flex:none}
 .abertura .novidade:hover{border-color:rgba(43,179,163,.6)}
 .plano .ia{font-size:13.5px;color:var(--agua-escura);font-weight:600;margin-top:4px}
+
+/* Serviço adicional: Assistente do WhatsApp */
+.planos.dois{grid-template-columns:repeat(2,minmax(0,340px));justify-content:center}
+@media (max-width:1000px){.planos.dois{grid-template-columns:1fr 1fr}}
+.aviso-servico{max-width:760px;margin:-28px auto 34px;padding:14px 18px;border:1px solid var(--linha);border-left:4px solid var(--agua-escura);border-radius:12px;background:#fff;font-size:15.5px;line-height:1.55}
+@media (max-width:540px){.planos.dois{grid-template-columns:1fr}}
