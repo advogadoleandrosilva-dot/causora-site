@@ -262,11 +262,11 @@ section{padding:96px 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
 
 /* Aviso de cookies (pixel.js) */
-.aviso-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:640px;margin:0 auto;background:var(--papel);color:var(--tinta);border:1px solid var(--linha);border-radius:14px;box-shadow:0 12px 32px rgba(22,27,38,.18);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-family:var(--texto)}
-.aviso-cookies p{margin:0;flex:1 1 300px;font-size:13.5px;line-height:1.45;color:var(--suave)}
+.aviso-cookies{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--papel);color:var(--tinta);border-top:1px solid var(--linha);box-shadow:0 -4px 16px rgba(22,27,38,.10);padding:8px 14px;padding-bottom:max(8px,env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center;font-family:var(--texto)}
+.aviso-cookies p{margin:0;flex:0 1 auto;font-size:12.5px;line-height:1.35;color:var(--suave)}
 .aviso-cookies a{color:var(--agua-escura)}
-.aviso-cookies div{display:flex;gap:8px}
-.btn-cookie{font:600 14px var(--texto);padding:9px 16px;border-radius:999px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);cursor:pointer}
+.aviso-cookies div{display:flex;gap:6px;flex:none}
+.btn-cookie{font:600 13px var(--texto);padding:6px 12px;border-radius:999px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);cursor:pointer}
 .btn-cookie.on{background:var(--marinho);border-color:var(--marinho);color:#fff}
 
 .novo{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--agua);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;vertical-align:2px;text-transform:lowercase}
@@ -281,3 +281,16 @@ section{padding:96px 0}
 @media (max-width:1000px){.planos.dois{grid-template-columns:1fr 1fr}}
 .aviso-servico{max-width:760px;margin:-28px auto 34px;padding:14px 18px;border:1px solid var(--linha);border-left:4px solid var(--agua-escura);border-radius:12px;background:#fff;font-size:15.5px;line-height:1.55}
 @media (max-width:540px){.planos.dois{grid-template-columns:1fr}}
+
+/* Resumo logo após a abertura (23/12/2026): 3 telas, preço e botão para quem vem dos anúncios */
+.resumo{padding:56px 0;background:var(--papel);border-bottom:1px solid var(--linha)}
+.resumo h2{margin:0 0 22px;text-align:center;font-size:clamp(24px,3vw,32px)}
+.resumo-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.resumo figure{margin:0;background:var(--fundo);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.resumo figure img{display:block;width:100%;height:auto;border-bottom:1px solid var(--linha)}
+.resumo figcaption{padding:12px 14px;font-size:14.5px;line-height:1.45;color:var(--suave)}
+.resumo figcaption b{color:var(--tinta)}
+.resumo-preco{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:center;margin-top:24px;text-align:center}
+.resumo-preco p{margin:0;font-size:16px;color:var(--suave)}
+.resumo-preco b{color:var(--tinta);font-size:18px}
+@media (max-width:860px){.resumo{padding:40px 0}.resumo-grade{grid-template-columns:1fr;gap:14px}}

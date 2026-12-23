@@ -48,7 +48,7 @@
     if (consent() !== null) { carrega(); return; }
     var d = document.createElement('div');
     d.className = 'aviso-cookies'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Cookies');
-    d.innerHTML = '<p>Usamos cookies da Meta e do Google para medir nossos anúncios (visitas e cliques no teste grátis). <a href="https://app.causora.com.br/termos/#privacidade" target="_blank" rel="noopener">Saiba mais</a></p>' +
+    d.innerHTML = '<p>Cookies da Meta e do Google para medir anúncios. <a href="https://app.causora.com.br/termos/#privacidade" target="_blank" rel="noopener">Saiba mais</a></p>' +
       '<div><button type="button" class="btn-cookie">Recusar</button><button type="button" class="btn-cookie on">Aceitar</button></div>';
     d.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
