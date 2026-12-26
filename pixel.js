@@ -38,6 +38,8 @@
     if (h.indexOf('app.causora.com.br/assinar') > -1) {
       var p = (h.match(/plano=([a-z]+)/) || [])[1], c = (h.match(/ciclo=([a-z]+)/) || [])[1] || 'mensal';
       window.causoraEvento('CliqueTesteGratis', { plano: p || 'nao escolhido', ciclo: c }, true);
+      // Contagem anônima, sem cookies (Vercel Web Analytics).
+      if (window.va) window.va('event', { name: 'Clique teste gratis', data: { pagina: location.pathname } });
     } else if (h.indexOf('mailto:') === 0 || h.indexOf('wa.me') > -1 || h.indexOf('whatsapp') > -1) {
       window.causoraEvento('Contact');
     }
@@ -48,14 +50,16 @@
     if (consent() !== null) { carrega(); return; }
     var d = document.createElement('div');
     d.className = 'aviso-cookies'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Cookies');
-    d.innerHTML = '<p><b>Podemos usar cookies da Meta e do Google para medir nossos anúncios?</b> Nenhum dado de clientes é enviado. <a href="https://app.causora.com.br/termos/#privacidade" target="_blank" rel="noopener">Saiba mais</a></p>' +
-      '<div><button type="button" class="btn-cookie">Recusar</button><button type="button" class="btn-cookie on">Aceitar</button></div>';
+    d.innerHTML = '<p><b>Cookies da Meta e do Google para medir anúncios?</b> <a href="https://app.causora.com.br/termos/#privacidade" target="_blank" rel="noopener">Saiba mais</a></p>' +
+      '<div><button type="button" class="btn-cookie">Não</button><button type="button" class="btn-cookie on">Aceitar</button></div>';
     d.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var v = b.classList.contains('on') ? 'sim' : 'nao';
-      grava(v); d.remove(); if (v === 'sim') carrega();
+      grava(v); d.remove(); document.body.classList.remove('com-aviso'); if (v === 'sim') carrega();
     });
     document.body.appendChild(d);
+    document.body.classList.add('com-aviso');
+    document.body.style.setProperty('--altura-aviso', d.offsetHeight + 'px');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aviso); else aviso();
 })();

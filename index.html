@@ -22,8 +22,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fontes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo.css?v=20261225">
-<script src="/pixel.js?v=20261225" defer></script>
+<link rel="stylesheet" href="/estilo.css?v=20261226">
+<script src="/pixel.js?v=20261226" defer></script>
+<!-- Vercel Web Analytics: contagem de visitas sem cookies -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Causora","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS","url":"https://causora.com.br/","description":"Gestão de clientes para escritórios de advocacia: funil de contratação, produção, perícias, audiências, tarefas e equipe.","provider":{"@type":"Organization","name":"Causora Tecnologia Ltda.","taxID":"70.757.523/0001-62","email":"contato@causora.com.br"},"offers":{"@type":"AggregateOffer","priceCurrency":"BRL","lowPrice":"97","highPrice":"4970","offerCount":"8"}}
 </script>
@@ -431,7 +434,7 @@
       <div class="cabeca centro">
         <span class="rotulo">Serviço adicional</span>
         <h2 id="t-assistente">Assistente do WhatsApp</h2>
-        <p>Atendimento automático pelo WhatsApp do escritório fora do expediente: acolhe quem escreve, faz a triagem (nome e assunto), registra o atendimento na Causora e marca horário com um advogado, presencial ou on-line.</p>
+        <p>Atendimento automático pelo WhatsApp do escritório fora do expediente: acolhe quem escreve, faz a triagem (nome, assunto e de 3 a 4 perguntas simples da área), registra o atendimento na Causora e marca horário com um advogado, presencial ou on-line.</p>
       </div>
       <p class="aviso-servico"><b>É outro serviço, contratado à parte.</b> O assistente não está incluído nos planos da Causora: tem mensalidade própria, cobrada separadamente, e pode ser contratado por qualquer assinante, no plano mensal ou anual, direto na tela do assistente dentro do sistema. Para usar, é preciso conectar o WhatsApp Business do escritório à Causora.</p>
       <div class="planos dois">
@@ -579,6 +582,7 @@
     <p class="legal">Causora Tecnologia Ltda. · CNPJ 70.757.523/0001-62 · <a href="mailto:contato@causora.com.br">contato@causora.com.br</a><br>As imagens do sistema nesta página usam dados fictícios. © 2026 Causora.</p>
   </div>
 </footer>
+<a class="cta-fixo btn p" href="https://app.causora.com.br/assinar/">Testar grátis por 14 dias</a>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a[data-aba]');
@@ -586,6 +590,12 @@ document.addEventListener('click', function (e) {
   var m = document.querySelector('.menu-movel[open]');
   if (m && e.target.closest && e.target.closest('.menu-movel a')) m.removeAttribute('open');
 });
+  // Botão fixo no celular: aparece depois que o botão principal da abertura sai da tela.
+(function () {
+  var alvo = document.querySelector('.abertura .cta'), fixo = document.querySelector('.cta-fixo');
+  if (!alvo || !fixo || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) { fixo.classList.toggle('visivel', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(alvo);
+})();
 </script>
 </body>
 </html>
