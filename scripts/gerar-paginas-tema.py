@@ -20,7 +20,7 @@ TEMAS = {
     desc='Fora do expediente, o assistente de WhatsApp da Causora responde na hora, faz a triagem com perguntas da área e agenda com o advogado. Teste a Causora grátis por 14 dias.',
     selo='Assistente de WhatsApp · serviço adicional',
     h1='Cliente chamou fora do expediente? <em>O assistente responde.</em>',
-    sub='O assistente de WhatsApp da Causora atende na hora, em nome do escritório: faz a triagem com 3 a 4 perguntas da área e já marca o atendimento com o advogado. Se alguém da equipe responder, ele para. É contratado à parte, dentro do sistema.',
+    sub='O assistente de WhatsApp da Causora atende na hora, em nome do escritório: faz a triagem com 3 a 4 perguntas da área e já marca o atendimento com o advogado. Se alguém da equipe responder, ele para. No teste grátis de 14 dias, ele vem liberado com até 20 conversas.',
     img='/img/whatsapp.webp?v=20261226', alt='Tela de WhatsApp da Causora com as conversas do escritório',
   ),
 }
