@@ -9,10 +9,67 @@
     var dom = /causora\.com\.br$/.test(location.hostname) ? '; domain=.causora.com.br' : '';
     document.cookie = 'causora_cookies=' + v + '; max-age=31536000; path=/; samesite=lax; secure' + dom;
   }
+
+  /* Origem da visita (canal, campanha e página de entrada), para saber de onde veio cada cadastro.
+     Vai no link do teste grátis; só fica guardada (cookie causora_origem, 90 dias) com o consentimento.
+     Não guarda identificador de clique (gclid, fbclid). Mesmas regras de lib/origem.ts do sistema. */
+  var CANAIS = ['google_ads', 'meta_ads', 'meta', 'google', 'whatsapp', 'email', 'site', 'direto'];
+  function limpa(s) { return (s || '').replace(/[^\p{L}\p{N} _.\-|#/]/gu, '').trim().slice(0, 100); }
+  function doSite(q) {
+    return CANAIS.indexOf(q.get('origem')) > -1 ? { origem: q.get('origem'), campanha: limpa(q.get('campanha')), entrada: limpa(q.get('entrada')) } : null;
+  }
+  function classifica(q) {
+    var fonte = (q.get('utm_source') || '').toLowerCase(), meio = (q.get('utm_medium') || '').toLowerCase();
+    var pago = /cpc|ppc|paid|pago|ads|anuncio/.test(meio), host = '';
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid') || q.get('gad_campaignid')) return 'google_ads';
+    if (/google/.test(fonte)) return pago ? 'google_ads' : 'google';
+    if (/facebook|instagram|meta|^fb$|^ig$/.test(fonte)) return pago ? 'meta_ads' : 'meta';
+    if (/whatsapp/.test(fonte)) return 'whatsapp';
+    if (/e-?mail/.test(fonte) || /e-?mail/.test(meio)) return 'email';
+    if (q.get('fbclid')) return 'meta';
+    if (fonte) return 'site';
+    try { host = new URL(document.referrer).hostname; } catch (e) { /* sem página anterior */ }
+    if (!host || /(^|\.)causora\.com\.br$/.test(host)) return 'direto';
+    if (/(^|\.)google\.[a-z.]+$/.test(host)) return 'google';
+    if (/(^|\.)(facebook|instagram)\.com$/.test(host)) return 'meta';
+    if (/(^|\.)(whatsapp\.com|wa\.me)$/.test(host)) return 'whatsapp';
+    return 'site';
+  }
+  var origem = (function () {
+    var q = new URLSearchParams(location.search), o = doSite(q), m;
+    if (o) return o;
+    o = { origem: classifica(q), campanha: limpa(q.get('utm_campaign') || q.get('gad_campaignid')), entrada: limpa(location.pathname) };
+    if (o.origem === 'direto' && (m = document.cookie.match(/(?:^|;\s*)causora_origem=([^;]+)/))) {
+      try { return doSite(new URLSearchParams(decodeURIComponent(m[1]))) || o; } catch (e) { /* cookie inválido */ }
+    }
+    return o;
+  })();
+  function guardaOrigem() {
+    if (origem.origem === 'direto') return;
+    var dom = /causora\.com\.br$/.test(location.hostname) ? '; domain=.causora.com.br' : '';
+    document.cookie = 'causora_origem=' + encodeURIComponent(new URLSearchParams(origem).toString()) + '; max-age=7776000; path=/; samesite=lax; secure' + dom;
+  }
+  /* Leva a origem para o cadastro e, quando não é visita direta, para as outras páginas do site. */
+  function levaOrigem(a) {
+    var u; try { u = new URL(a.href); } catch (e) { return; }
+    var cadastro = u.hostname === 'app.causora.com.br' && u.pathname.indexOf('/assinar') === 0;
+    var interna = u.host === location.host && u.pathname !== location.pathname && origem.origem !== 'direto';
+    if (!cadastro && !interna) return;
+    for (var k in origem) { if (origem[k]) u.searchParams.set(k, origem[k]); }
+    a.href = u.href;
+  }
+  ['click', 'auxclick', 'contextmenu'].forEach(function (t) {
+    document.addEventListener(t, function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a) levaOrigem(a);
+    }, true);
+  });
+
   var ok = false;
   function carrega() {
     if (ok || consent() !== 'sim') return ok;
     ok = true;
+    guardaOrigem();
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
       if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
       s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
